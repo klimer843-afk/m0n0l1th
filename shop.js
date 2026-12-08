@@ -1,6 +1,29 @@
 (() => {
   document.addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
   const $ = id => document.getElementById(id);
+
+  // ── Product switcher ──
+  const PRODUCTS = {
+    ragemp: { tagline: 'Best free rage:mp cheat', title: 'monolith' },
+    cs2:    { tagline: 'Best free cs2 cheat',     title: 'monolith' },
+  };
+  let activeProduct = 'ragemp';
+
+  document.querySelectorAll('.product-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = btn.dataset.product;
+      if (p === activeProduct) return;
+      activeProduct = p;
+      document.querySelectorAll('.product-btn').forEach(b => {
+        const on = b.dataset.product === p;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', String(on));
+      });
+      const info = PRODUCTS[p] || {};
+      const tagline = $('shop-tagline');
+      if (tagline) tagline.textContent = info.tagline || '';
+    });
+  });
   const shop = $('shop'), seg = $('shop-plans'), err = $('shop-err');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const STORE = 'opcode-order', PAID = 'opcode-paid';
