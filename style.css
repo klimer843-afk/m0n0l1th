@@ -34,7 +34,7 @@
 @font-face {
   font-family: "Geist Mono";
   font-display: swap;
-  src: url(../fonts/geist-mono.woff2) format("woff2");
+  src: url(geist-mono.woff2) format("woff2");
 }
 
 :root {
@@ -716,3 +716,48 @@ button.shop-btn.ghost::after { display: none; }
 
 .shop[data-method="card"] .pay-block,
 .shop[data-method="card"] .shop-addr { display: none; }
+
+/* -- Product switcher -- */
+.product-switcher {
+  display: flex;
+  gap: 8px;
+}
+
+.product-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(158, 209, 255, .16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .04);
+  color: var(--dim);
+  font: 12px/1 var(--mono);
+  letter-spacing: .06em;
+  text-transform: lowercase;
+  transition: background .2s, border-color .2s, color .2s, transform .15s;
+}
+
+.product-btn:hover {
+  background: rgba(158, 209, 255, .08);
+  border-color: rgba(158, 209, 255, .3);
+  color: var(--fg);
+  transform: translateY(-1px);
+}
+
+.product-btn.active {
+  background: rgba(158, 209, 255, .12);
+  border-color: rgba(158, 209, 255, .45);
+  color: var(--fg);
+  box-shadow: 0 0 16px rgba(158, 209, 255, .1);
+}
+
+.product-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 6px;
+  pointer-events: none;
+}
